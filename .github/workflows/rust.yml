@@ -20,6 +20,8 @@ jobs:
     runs-on: [self-hosted, linux, x64, rust, io_uring]
     steps:
     - uses: actions/checkout@v7.0.1
+      with:
+        submodules: recursive
     - name: Run rustfmt
       run: cargo clippy --all -- -D warnings
     - name: Sweep stale build artifacts
@@ -32,5 +34,7 @@ jobs:
     runs-on: [self-hosted, linux, x64, rust, io_uring]
     steps:
     - uses: actions/checkout@v7.0.1
+      with:
+        submodules: recursive
     - name: Check dependencies
       run: cargo machete --with-metadata
