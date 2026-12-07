@@ -1,0 +1,36 @@
+name: Rust
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+permissions:
+  pull-requests: read
+  contents: read
+
+jobs:
+
+  lint:
+    runs-on: [self-hosted, linux, x64, rust, io_uring]
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Run rustfmt
+      run: cargo clippy --all -- -D warnings
+    - name: Sweep stale build artifacts
+      if: always()
+      run: |
+        cargo sweep --maxsize 10GB || true
+        find "${CARGO_TARGET_DIR:-target}" -path '*/incremental/*/s-*' -type d -prune -mmin +180 -print -exec rm -rf {} + || true
+
+  dependencies:
+    runs-on: [self-hosted, linux, x64, rust, io_uring]
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Check dependencies
+      run: cargo machete --with-metadata
