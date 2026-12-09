@@ -6,7 +6,6 @@ license = "MIT"
 description = "Bindings to liburing system library for rivio"
 readme = "README.md"
 repository = "https://github.com/rakai93/rivio-liburing-sys"
-documentation = "http://kernel.dk/io_uring.pdf"
 keywords = ["io_uring", "async"]
 
 [build-dependencies]
