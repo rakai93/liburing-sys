@@ -5,7 +5,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "Bindings to liburing system library for rivio"
 readme = "README.md"
-repository = "https://github.com/rakai93/liburing-sys"
+repository = "https://github.com/rakai93/rivio-liburing-sys"
 documentation = "http://kernel.dk/io_uring.pdf"
 keywords = ["io_uring", "async"]
 
