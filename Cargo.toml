@@ -2,7 +2,7 @@
 name = "rivio-liburing-sys"
 version = "0.1.0"
 edition = "2024"
-license = "MIT OR Apache-2.0"
+license = "MIT"
 description = "Bindings to liburing system library for rivio"
 readme = "README.md"
 repository = "https://github.com/rakai93/rivio-liburing-sys"
