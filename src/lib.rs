@@ -8,7 +8,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn submit_smoke() {
+    fn test_smoke() {
         const QUEUE_DEPTH: u32 = 4;
         unsafe {
             let mut ring = std::mem::zeroed::<io_uring>();
